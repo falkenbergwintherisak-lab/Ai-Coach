@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Sports Coach – Januar til April</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1f2937;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #0d625b;
+      --accent-soft: #ccfbf1;
+      --rest-bg: #f0fdf4;
+      --rest-border: #bbf7d0;
+      --match-bg: #eff6ff;
+      --tip-bg: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-theme="blue"] {
+      --bg: #eff6ff;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbeafe;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #dbeafe;
+      --rest-bg: #f0fdf4;
+      --rest-border: #bbf7d0;
+      --match-bg: #e0f2fe;
+      --tip-bg: #eff6ff;
+      --warn-bg: #fefce8;
+      --warn-border: #ca8a04;
+      --shadow: 0 6px 18px rgba(29, 78, 216, 0.09);
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: #064e3b;
+      --rest-bg: #052e16;
+      --rest-border: #166534;
+      --match-bg: #172554;
+      --tip-bg: #172554;
+      --warn-bg: #451a03;
+      --warn-border: #f59e0b;
+      --shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    body[data-theme="sunset"] {
+      --bg: #fff7ed;
+      --surface: #ffffff;
+      --surface-alt: #fffaf5;
+      --text: #292524;
+      --muted: #57534e;
+      --border: #fed7aa;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: #ffedd5;
+      --rest-bg: #f0fdf4;
+      --rest-border: #bbf7d0;
+      --match-bg: #fff1f2;
+      --tip-bg: #ffedd5;
+      --warn-bg: #fefce8;
+      --warn-border: #d97706;
+      --shadow: 0 6px 18px rgba(194, 65, 12, 0.09);
+    }
+
+    body[data-theme="plum"] {
+      --bg: #f5f3ff;
+      --surface: #ffffff;
+      --surface-alt: #faf5ff;
+      --text: #1e1b4b;
+      --muted: #4c1d95;
+      --border: #e9d5ff;
+      --accent: #6d28d9;
+      --accent-hover: #5b21b6;
+      --accent-soft: #ede9fe;
+      --rest-bg: #f0fdf4;
+      --rest-border: #bbf7d0;
+      --match-bg: #eff6ff;
+      --tip-bg: #ede9fe;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --shadow: 0 6px 18px rgba(109, 40, 217, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      background: var(--surface);
+      padding: 18px 20px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .theme-bar {
+      background: var(--surface);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .theme-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-chip.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .box {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-top: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      min-width: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card h4 {
+      margin: 0 0 6px 0;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .card > div {
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+
+    .card-rest {
+      background: var(--rest-bg);
+      border-color: var(--rest-border);
+    }
+
+    .card-match {
+      background: var(--match-bg);
+      border: 2px solid var(--accent);
+    }
+
+    ul {
+      margin: 6px 0 0 0;
+      padding-left: 14px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    .tip {
+      background: var(--tip-bg);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .tip-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    select, input, button {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    button {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-small {
+      padding: 5px 9px;
+      font-size: 12px;
+      background: var(--accent);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .month-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .month-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .month-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .cal-header {
+      font-weight: 700;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      min-height: 90px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: var(--surface-alt);
+      font-size: 12px;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-date {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: block;
+      padding: 3px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    .b-unknown { background: #fef3c7; color: #92400e; }
+    .b-playing { background: #dbeafe; color: #1e40af; font-weight: 700; }
+    .b-notplaying { background: #e2e8f0; color: #334155; }
+
+    .match-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .prog-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .prog-card h4 {
+      margin: 0 0 8px 0;
+      color: var(--accent);
+    }
+
+    .prog-stat {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .log-entry {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 1080px) {
+      .grid {
+        grid-template-columns: repeat(7, minmax(165px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .cal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cal-header {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <span class="brand-badge">SESONGPLAN · JAN–APR 2027</span>
+        <h1 style="margin:0;">AI Sports Coach</h1>
+        <p style="margin:4px 0 0 0; color:var(--muted);">Ukeplan, kalender (januar–april), kamper og øktprogresjon.</p>
+      </div>
+      <div class="nav-tabs">
+        <button type="button" class="nav-btn active" id="tabUkeplan" onclick="byttSide('ukeplan')">Ukeplan & Kalender</button>
+        <button type="button" class="nav-btn" id="tabKamper" onclick="byttSide('kamper')">Alle kamper</button>
+        <button type="button" class="nav-btn" id="tabProgresjon" onclick="byttSide('progresjon')">Progresjon (Alle økter)</button>
+      </div>
+    </div>
+
+    <div class="theme-bar">
+      <strong style="font-size:13px;">Velg fargekombinasjon:</strong>
+      <div class="theme-buttons" id="themeBar">
+        <button type="button" class="theme-chip active" data-theme="forest" onclick="velgTema('forest')">
+          <span class="swatch" style="background:#0f766e;"></span> Nordisk Skog
+        </button>
+        <button type="button" class="theme-chip" data-theme="blue" onclick="velgTema('blue')">
+          <span class="swatch" style="background:#1d4ed8;"></span> Håndballblå
+        </button>
+        <button type="button" class="theme-chip" data-theme="dark" onclick="velgTema('dark')">
+          <span class="swatch" style="background:#10b981;"></span> Mørk Modus
+        </button>
+        <button type="button" class="theme-chip" data-theme="sunset" onclick="velgTema('sunset')">
+          <span class="swatch" style="background:#c2410c;"></span> Solnedgang
+        </button>
+        <button type="button" class="theme-chip" data-theme="plum" onclick="velgTema('plum')">
+          <span class="swatch" style="background:#6d28d9;"></span> Lilla & Plomme
+        </button>
+      </div>
+    </div>
+
+    <!-- SIDE 1: UKEPLAN, BELASTNING OG KALENDER -->
+    <div id="sideUkeplan">
+      <div class="box">
+        <label for="kampValg"><strong>Hurtigsjekk av ukeplanen – har du kamp denne uken?</strong></label>
+        <select id="kampValg" onchange="oppdaterApp()">
+          <option value="ingen">Ingen kamp</option>
+          <option value="lordag">Kamp på lørdag</option>
+          <option value="sondag">Kamp på søndag</option>
+        </select>
+        <div id="tipsBoks"></div>
+      </div>
+
+      <div class="box">
+        <h3 style="margin-top:0;">Ukeplan</h3>
+        <div class="grid" id="ukeGrid"></div>
+      </div>
+
+      <div class="box">
+        <h3 style="margin-top:0;">Kalender: Januar – April</h3>
+        <div class="month-bar" id="monthBar"></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </div>
+
+    <!-- SIDE 2: EGEN SIDE FOR ALLE KAMPER -->
+    <div id="sideKamper" class="hidden">
+      <div class="box">
+        <h3 style="margin-top:0;">Legg til ny kamp (januar–april)</h3>
+        <form class="form-row" id="kampForm">
+          <label for="kampDato">Dato:</label>
+          <input type="date" id="kampDato" min="2027-01-01" max="2027-04-30" required />
+
+          <label for="kampMotstander">Kamp / notat:</label>
+          <input type="text" id="kampMotstander" placeholder="F.eks. Seriekamp mot..." required />
+
+          <label for="troppStatus">Tropp-status:</label>
+          <select id="troppStatus">
+            <option value="unknown">Uavklart (tropp ikke klar ennå)</option>
+            <option value="playing">Skal spille</option>
+            <option value="not_playing">Ikke i tropp</option>
+          </select>
+
+          <button type="submit">Legg til kamp</button>
+        </form>
+      </div>
+
+      <div class="box">
+        <h3 style="margin-top:0;">Alle kamper (oppdater tropp-status ~1 uke før)</h3>
+        <div class="match-list" id="kampListe"></div>
+      </div>
+    </div>
+
+    <!-- SIDE 3: PROGRESJON PÅ ALLE ØKTER -->
+    <div id="sideProgresjon" class="hidden">
+      <div class="box">
+        <h3 style="margin-top:0;">Logg progresjon per økt</h3>
+        <p style="margin:0 0 10px 0; font-size:14px; color:var(--muted);">
+          Velg økt-type (<code>Lower A</code>, <code>Upper A</code>, <code>Lower B</code> eller <code>Upper B</code>) for å logge vekt og reps, se estimert 1RM og følge progresjonskurven etter to eller flere logginger.
+        </p>
+
+        <div class="month-bar" id="oektFaner">
+          <button type="button" class="month-btn active" data-oekt="Lower A" onclick="velgOektFane('Lower A')">Lower A</button>
+          <button type="button" class="month-btn" data-oekt="Upper A" onclick="velgOektFane('Upper A')">Upper A</button>
+          <button type="button" class="month-btn" data-oekt="Lower B" onclick="velgOektFane('Lower B')">Lower B</button>
+          <button type="button" class="month-btn" data-oekt="Upper B" onclick="velgOektFane('Upper B')">Upper B</button>
+        </div>
+
+        <form class="form-row" id="progForm">
+          <label for="progDato">Dato:</label>
+          <input type="date" id="progDato" required />
+
+          <label for="progOvelse">Øvelse:</label>
+          <select id="progOvelse"></select>
+
+          <label for="progVekt">Vekt (kg):</label>
+          <input type="number" id="progVekt" step="0.5" min="0" placeholder="F.eks. 60" style="width:95px;" required />
+
+          <label for="progReps">Reps:</label>
+          <input type="text" id="progReps" placeholder="F.eks. 8, 8, 7" style="width:110px;" required />
+
+          <label for="progNotat">Notat:</label>
+          <input type="text" id="progNotat" placeholder="F.eks. Lett / God teknikk" style="width:190px;" />
+
+          <button type="submit">Lagre øktlogg</button>
+        </form>
+      </div>
+
+      <div class="box">
+        <div class="month-bar" style="justify-content:space-between;">
+          <h3 style="margin:0;" id="progTittel">Progresjon – Lower A</h3>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span style="font-size:13px; color:var(--muted);">Kurve viser:</span>
+            <button type="button" class="month-btn active" id="kurveVektBtn" onclick="velgKurveMaal('vekt')">Vekt (kg)</button>
+            <button type="button" class="month-btn" id="kurve1RmBtn" onclick="velgKurveMaal('1rm')">Est. 1RM (kg)</button>
+          </div>
+        </div>
+        <div class="prog-grid" id="progGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dager = [
+      {
+        dag: "Mandag",
+        oekt: "Håndball (18:00–19:30)",
+        punkter: ["Lagtrening", "Lett mobilitet etter økt"]
+      },
+      {
+        dag: "Tirsdag",
+        oekt: "Lower A",
+        punkter: [
+          "Utside lår-maskin",
+          "Knebøy (kontrollert teknikk)",
+          "Rumensk markløft (kontrollert teknikk)",
+          "Hamstring Curl",
+          "Etbeins tåhev",
+          "Copenhagen-planke",
+          "Woodchops",
+          "Pallof Press"
+        ]
+      },
+      {
+        dag: "Onsdag",
+        oekt: "Upper A (12:10) + Håndball (18:00–20:00)",
+        punkter: [
+          "12:10: Utadrotasjon med strikk",
+          "12:10: Medisinballkast i vegg (gjør tidlig!)",
+          "12:10: Benkpress (ikke til utmattelse)",
+          "12:10: Stangroing",
+          "12:10: Nedtrekk",
+          "12:10: Face Pull",
+          "Husk mat/vann før håndball kl. 18:00"
+        ]
+      },
+      {
+        dag: "Torsdag",
+        oekt: "Håndball (19:00–20:30)",
+        punkter: [
+          "Lagtrening",
+          "Obs: Kan kjenne tunge bein fra tir/ons",
+          "Fokus på søvn og restitusjon etter økt"
+        ]
+      },
+      {
+        dag: "Fredag",
+        oekt: "Fri / Hviledag",
+        type: "rest",
+        punkter: [
+          "Full hvile for kropp og bein",
+          "Ev. lett mobilitet hvis du vil"
+        ]
+      },
+      {
+        dag: "Lørdag",
+        oekt: "Lower B",
+        punkter: [
+          "Utside lår-maskin",
+          "Pogo Hops (friske bein)",
+          "Skøytehopp",
+          "Trap bar-markløft",
+          "Step-up med knehev",
+          "Cossack Squat",
+          "Tåhev i smithmaskin"
+        ]
+      },
+      {
+        dag: "Søndag",
+        oekt: "Upper B",
+        punkter: [
+          "Utadrotasjon med strikk",
+          "Benkpress",
+          "Stangroing",
+          "Enarms skulderpress med manual",
+          "Nedtrekk"
+        ]
+      }
+    ];
+
+    const ovelserPerOekt = {
+      "Lower A": [
+        "Utside lår-maskin",
+        "Knebøy",
+        "Rumensk markløft",
+        "Hamstring Curl",
+        "Etbeins tåhev",
+        "Copenhagen-planke",
+        "Woodchops",
+        "Pallof Press"
+      ],
+      "Upper A": [
+        "Utadrotasjon med strikk",
+        "Medisinballkast i vegg",
+        "Benkpress",
+        "Stangroing",
+        "Nedtrekk",
+        "Face Pull"
+      ],
+      "Lower B": [
+        "Utside lår-maskin",
+        "Pogo Hops",
+        "Skøytehopp",
+        "Trap bar-markløft",
+        "Step-up med knehev",
+        "Cossack Squat",
+        "Tåhev i smithmaskin"
+      ],
+      "Upper B": [
+        "Utadrotasjon med strikk",
+        "Benkpress",
+        "Stangroing",
+        "Enarms skulderpress med manual",
+        "Nedtrekk"
+      ]
+    };
+
+    const months = [
+      { year: 2027, month: 0, label: "Januar" },
+      { year: 2027, month: 1, label: "Februar" },
+      { year: 2027, month: 2, label: "Mars" },
+      { year: 2027, month: 3, label: "April" }
+    ];
+
+    const startKamper = [
+      { id: "k1", dato: "2027-01-23", navn: "15:00 Havdur/Sola – Lillesand (Sukkevann 2)", status: "unknown" },
+      { id: "k2", dato: "2027-01-24", navn: "13:30 Lillesand – Nærbø (Sukkevann)", status: "unknown" },
+      { id: "k3", dato: "2027-01-25", navn: "19:45 MHI/Holum – Lillesand/Høvdingen (Mandalshallen nye)", status: "unknown" },
+      { id: "k4", dato: "2027-02-07", navn: "11:20 Lillesand/Høvdingen – Øyestad (Møglestuhallen)", status: "unknown" },
+      { id: "k5", dato: "2027-03-06", navn: "15:50 Gimletroll 1 – Lillesand/Høvdingen (Havlimyrhallen)", status: "unknown" },
+      { id: "k6", dato: "2027-03-14", navn: "12:00 Lillesand/Høvdingen – Trauma (Møglestuhallen)", status: "unknown" },
+
+      { id: "k7", dato: "2027-01-20", navn: "18:30 Lillesand/Høvdingen 3 – Søgne (Høvåghallen)", status: "unknown" },
+      { id: "k8", dato: "2027-01-24", navn: "10:00 Lillesand/Høvdingen 3 – Høvdingen/Lillesand 2 (Møglestuhallen)", status: "unknown" },
+      { id: "k9", dato: "2027-01-24", navn: "13:30 Lyngdal 2 – Lillesand/Høvdingen 3 (Lyngdalshallen)", status: "unknown" },
+      { id: "k10", dato: "2027-01-30", navn: "13:00 MHI/Holum – Lillesand/Høvdingen 3 (Mandalshallen gamle)", status: "unknown" },
+      { id: "k11", dato: "2027-02-06", navn: "12:30 Sørfjell – Lillesand/Høvdingen 3 (Stueneshallen)", status: "unknown" },
+      { id: "k12", dato: "2027-02-07", navn: "16:00 Lillesand/Høvdingen 3 – MHI/Holum 2 (Møglestuhallen)", status: "unknown" },
+      { id: "k13", dato: "2027-02-09", navn: "20:00 Trauma – Lillesand/Høvdingen 3 (Tromøyhallen)", status: "unknown" },
+      { id: "k14", dato: "2027-02-13", navn: "17:00 AK 28 – Lillesand/Høvdingen 3 (Odderneshallen)", status: "unknown" },
+      { id: "k15", dato: "2027-03-07", navn: "14:20 Lillesand/Høvdingen 3 – Grane Arendal (Møglestuhallen)", status: "unknown" },
+      { id: "k16", dato: "2027-04-11", navn: "11:00 Lillesand/Høvdingen 3 – Lyngdal (Møglestuhallen)", status: "unknown" },
+      { id: "k17", dato: "2027-04-11", navn: "16:00 Lillesand/Høvdingen 3 – Øyestad 2 (Møglestuhallen)", status: "unknown" },
+      { id: "k18", dato: "2027-04-13", navn: "19:30 Vindbjart/Øvrebø – Lillesand/Høvdingen 3 (Venneslahallen)", status: "unknown" },
+
+      { id: "k19", dato: "2027-01-10", navn: "16:00 Høvdingen/Lillesand 2 – Sørfjell (Høvåghallen)", status: "unknown" },
+      { id: "k20", dato: "2027-01-16", navn: "12:00 Øyestad 2 – Høvdingen/Lillesand 2 (Nedeneshallen)", status: "unknown" },
+      { id: "k21", dato: "2027-01-17", navn: "13:00 Trauma – Høvdingen/Lillesand 2 (Tromøyhallen)", status: "unknown" },
+      { id: "k22", dato: "2027-01-23", navn: "10:00 Høvdingen/Lillesand 2 – Lyngdal (Høvåghallen)", status: "unknown" },
+      { id: "k23", dato: "2027-01-24", navn: "10:00 Lillesand/Høvdingen 3 – Høvdingen/Lillesand 2 (Møglestuhallen)", status: "unknown" },
+      { id: "k24", dato: "2027-01-31", navn: "14:00 Høvdingen/Lillesand 2 – Lyngdal 2 (Høvåghallen)", status: "unknown" },
+      { id: "k25", dato: "2027-02-02", navn: "19:10 Søgne – Høvdingen/Lillesand 2 (Nygårdshallen)", status: "unknown" },
+      { id: "k26", dato: "2027-03-03", navn: "18:30 Høvdingen/Lillesand 2 – Trauma (Høvåghallen)", status: "unknown" },
+      { id: "k27", dato: "2027-03-07", navn: "16:00 Høvdingen/Lillesand 2 – AK 28 (Høvåghallen)", status: "unknown" },
+      { id: "k28", dato: "2027-03-13", navn: "15:00 Vindbjart/Øvrebø – Høvdingen/Lillesand 2 (Venneslahallen)", status: "unknown" },
+      { id: "k29", dato: "2027-03-14", navn: "16:00 MHI/Holum – Høvdingen/Lillesand 2 (Mandalshallen gamle)", status: "unknown" },
+      { id: "k30", dato: "2027-04-17", navn: "14:00 MHI/Holum 2 – Høvdingen/Lillesand 2 (Mandalshallen gamle)", status: "unknown" }
+    ];
+
+    let activeMonthIndex = 0;
+    let kamper = JSON.parse(localStorage.getItem("aiCoachKamperJanApr") || "[]");
+    if (kamper.length === 0) {
+      kamper = startKamper;
+      localStorage.setItem("aiCoachKamperJanApr", JSON.stringify(kamper));
+    }
+
+    let aktivOekt = "Lower A";
+    let kurveMaal = "vekt";
+    let progresjonLogg = JSON.parse(localStorage.getItem("aiCoachProgresjonLogg") || "[]");
+    let aktivtTema = localStorage.getItem("aiCoachTema") || "forest";
+
+    function velgTema(temaNavn) {
+      aktivtTema = temaNavn;
+      localStorage.setItem("aiCoachTema", temaNavn);
+      if (temaNavn === "forest") {
+        document.body.removeAttribute("data-theme");
+      } else {
+        document.body.setAttribute("data-theme", temaNavn);
+      }
+      document.querySelectorAll("#themeBar .theme-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === temaNavn);
+      });
+    }
+
+    function beregnEstimert1RM(vekt, repsTekst) {
+      const tall = String(repsTekst)
+        .match(/\d+/g)?.map(Number).filter(n => n > 0) || [];
+      if (tall.length === 0 || vekt <= 0) return null;
+      const hoyesteReps = Math.max(...tall);
+      if (hoyesteReps === 1) return +vekt.toFixed(1);
+      return +(vekt * (1 + hoyesteReps / 30)).toFixed(1);
+    }
+
+    function byttSide(side) {
+      const sider = ["ukeplan", "kamper", "progresjon"];
+      sider.forEach(s => {
+        const erAktiv = s === side;
+        const divId = "side" + s.charAt(0).toUpperCase() + s.slice(1);
+        const tabId = "tab" + s.charAt(0).toUpperCase() + s.slice(1);
+        document.getElementById(divId).classList.toggle("hidden", !erAktiv);
+        document.getElementById(tabId).classList.toggle("active", erAktiv);
+      });
+
+      if (side === "ukeplan") {
+        oppdaterApp();
+        tegnKalender();
+      }
+      if (side === "kamper") tegnKampListe();
+      if (side === "progresjon") tegnProgresjon();
+    }
+
+    function oppdaterDatoStandard() {
+      const m = months[activeMonthIndex];
+      const mm = String(m.month + 1).padStart(2, "0");
+      document.getElementById("kampDato").value = `${m.year}-${mm}-02`;
+    }
+
+    function lagreKamper() {
+      localStorage.setItem("aiCoachKamperJanApr", JSON.stringify(kamper));
+    }
+
+    function statusTekst(status) {
+      if (status === "playing") return "Skal spille – spar beina";
+      if (status === "not_playing") return "Ikke i tropp – kjør vanlig plan";
+      return "Uavklart (tropp tas ut ~1 uke før)";
+    }
+
+    function statusKlasse(status) {
+      if (status === "playing") return "b-playing";
+      if (status === "not_playing") return "b-notplaying";
+      return "b-unknown";
+    }
+
+    function tegnMaanedKnapper() {
+      const bar = document.getElementById("monthBar");
+      bar.innerHTML = months.map((m, idx) => `
+        <button type="button" class="month-btn ${idx === activeMonthIndex ? "active" : ""}" onclick="velgMaaned(${idx})">
+          ${m.label} ${m.year}
+        </button>
+      `).join("");
+    }
+
+    function velgMaaned(idx) {
+      activeMonthIndex = idx;
+      tegnMaanedKnapper();
+      tegnKalender();
+      oppdaterDatoStandard();
+    }
+
+    function tegnKalender() {
+      const m = months[activeMonthIndex];
+      const grid = document.getElementById("calGrid");
+      const firstDay = new Date(m.year, m.month, 1);
+      const lastDay = new Date(m.year, m.month + 1, 0).getDate();
+
+      let startWeekday = firstDay.getDay() - 1;
+      if (startWeekday < 0) startWeekday = 6;
+
+      const ukedager = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
+      let html = ukedager.map(d => `<div class="cal-header">${d}</div>`).join("");
+
+      for (let i = 0; i < startWeekday; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= lastDay; day++) {
+        const mm = String(m.month + 1).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        const iso = `${m.year}-${mm}-${dd}`;
+        const dagensKamper = kamper.filter(k => k.dato === iso);
+
+        html += `
+          <div class="cal-day">
+            <div class="cal-date">${day}.${mm}</div>
+            ${dagensKamper.map(k => `
+              <span class="badge ${statusKlasse(k.status)}">
+                ${k.navn}<br />
+                ${k.status === "playing" ? "SKAL SPILLE" : k.status === "not_playing" ? "IKKE I TROPP" : "TROPP UAVKLART"}
+              </span>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function tegnKampListe() {
+      const liste = document.getElementById("kampListe");
+      const sorterte = [...kamper].sort((a, b) => a.dato.localeCompare(b.dato));
+
+      if (sorterte.length === 0) {
+        liste.innerHTML = `<div style="font-size:13px; color:var(--muted);">Ingen kamper lagt inn ennå.</div>`;
+        return;
+      }
+
+      liste.innerHTML = sorterte.map(k => `
+        <div class="match-item">
+          <div>
+            <strong>${k.dato}</strong> – ${k.navn}
+            <span class="badge ${statusKlasse(k.status)}" style="display:inline-block; margin-left:6px;">
+              ${statusTekst(k.status)}
+            </span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <select onchange="endreStatus('${k.id}', this.value)">
+              <option value="unknown" ${k.status === "unknown" ? "selected" : ""}>Uavklart</option>
+              <option value="playing" ${k.status === "playing" ? "selected" : ""}>Skal spille</option>
+              <option value="not_playing" ${k.status === "not_playing" ? "selected" : ""}>Ikke i tropp</option>
+            </select>
+            <button type="button" class="btn-small" onclick="slettKamp('${k.id}')">Fjern</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function endreStatus(id, nyStatus) {
+      kamper = kamper.map(k => k.id === id ? { ...k, status: nyStatus } : k);
+      lagreKamper();
+      tegnKalender();
+      tegnKampListe();
+    }
+
+    function slettKamp(id) {
+      kamper = kamper.filter(k => k.id !== id);
+      lagreKamper();
+      tegnKalender();
+      tegnKampListe();
+    }
+
+    document.getElementById("kampForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dato = document.getElementById("kampDato").value;
+      const navn = document.getElementById("kampMotstander").value.trim();
+      const status = document.getElementById("troppStatus").value;
+      if (!dato || !navn) return;
+
+      kamper.push({
+        id: String(Date.now()) + Math.random().toString(16).slice(2),
+        dato,
+        navn,
+        status
+      });
+
+      lagreKamper();
+      document.getElementById("kampMotstander").value = "";
+      tegnKalender();
+      tegnKampListe();
+    });
+
+    function oppdaterApp() {
+      const valg = document.getElementById("kampValg").value;
+      const boks = document.getElementById("tipsBoks");
+      const grid = document.getElementById("ukeGrid");
+
+      let kampTekst = "Du har fått inn en hel hviledag på fredag! Det gir bedre restitusjon mellom Lower A (tirsdag) og Lower B (lørdag). Hvis du har en kamp som ikke er tatt ut ennå, følger du vanlig plan til troppen er klar (~1 uke før).";
+      if (valg === "lordag") {
+        kampTekst = "Kamp på lørdag (når du skal spille): Unngå tung Lower B (trap bar og hopp) på kampdagen. Bruk lørdagen til kamp og restitusjon. Er du ikke i tropp, kan du kjøre planen som vanlig.";
+      } else if (valg === "sondag") {
+        kampTekst = "Kamp på søndag (når du skal spille): Ta Lower B på lørdag litt roligere (færre sett / ikke til utmattelse) så du ikke stiller med slitne bein til kamp på søndag. Er du ikke i tropp, følger du vanlig plan.";
+      }
+
+      boks.innerHTML = `
+        <div class="tip"><strong>Uke & kamp:</strong> ${kampTekst}</div>
+        <div class="tip-warn"><strong>Obs på onsdag/torsdag:</strong> Lower A på tirsdag kan gi litt tunge bein 24–48 timer senere – spesielt på onsdagens 2-timers håndballøkt og torsdag. Hold kontroll på vektene så du ikke blir helt utslitt før håndballen, og få i deg godt med mat, vann og søvn.</div>
+        <div class="tip"><strong>Viktig:</strong> Tren ikke gjennom smerter eller sykdom. Ved vondt eller skade, ta pause og snakk med trener, forelder eller helsepersonell.</div>
+      `;
+
+      grid.innerHTML = dager.map(d => {
+        const erKamp = (valg === "lordag" && d.dag === "Lørdag") || (valg === "sondag" && d.dag === "Søndag");
+        const ekstraKlasse = erKamp ? "card-match" : (d.type === "rest" ? "card-rest" : "");
+        return `
+          <div class="card ${ekstraKlasse}">
+            <h4>${d.dag}${erKamp ? " (KAMP!)" : ""}</h4>
+            <div><strong>${d.oekt}</strong></div>
+            <ul>${d.punkter.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function velgOektFane(oektNavn) {
+      aktivOekt = oektNavn;
+      document.querySelectorAll("#oektFaner .month-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.oekt === oektNavn);
+      });
+      fyllOvelseVelger();
+      tegnProgresjon();
+    }
+
+    function velgKurveMaal(maal) {
+      kurveMaal = maal;
+      document.getElementById("kurveVektBtn").classList.toggle("active", maal === "vekt");
+      document.getElementById("kurve1RmBtn").classList.toggle("active", maal === "1rm");
+      tegnProgresjon();
+    }
+
+    function fyllOvelseVelger() {
+      const velger = document.getElementById("progOvelse");
+      const ovelser = ovelserPerOekt[aktivOekt] || [];
+      velger.innerHTML = ovelser.map(ov => `<option value="${ov}">${ov}</option>`).join("");
+    }
+
+    function lagreProgresjon() {
+      localStorage.setItem("aiCoachProgresjonLogg", JSON.stringify(progresjonLogg));
+    }
+
+    document.getElementById("progForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dato = document.getElementById("progDato").value;
+      const ovelse = document.getElementById("progOvelse").value;
+      const vekt = parseFloat(document.getElementById("progVekt").value);
+      const reps = document.getElementById("progReps").value.trim();
+      const notat = document.getElementById("progNotat").value.trim();
+
+      if (!dato || !ovelse || Number.isNaN(vekt) || !reps) return;
+
+      progresjonLogg.push({
+        id: String(Date.now()) + Math.random().toString(16).slice(2),
+        oekt: aktivOekt,
+        dato,
+        ovelse,
+        vekt,
+        reps,
+        notat
+      });
+
+      lagreProgresjon();
+      document.getElementById("progVekt").value = "";
+      document.getElementById("progReps").value = "";
+      document.getElementById("progNotat").value = "";
+      tegnProgresjon();
+    });
+
+    function slettLogg(id) {
+      progresjonLogg = progresjonLogg.filter(item => item.id !== id);
+      lagreProgresjon();
+      tegnProgresjon();
+    }
+
+    function lagKurveSvg(posterKronologisk) {
+      const punkter = posterKronologisk
+        .map(p => {
+          const verdi = kurveMaal === "1rm" ? beregnEstimert1RM(p.vekt, p.reps) : p.vekt;
+          return verdi !== null ? { dato: p.dato, verdi } : null;
+        })
+        .filter(Boolean);
+
+      if (punkter.length < 2) return "";
+
+      const w = 260;
+      const h = 95;
+      const padX = 16;
+      const padY = 16;
+
+      const verdier = punkter.map(pt => pt.verdi);
+      let minV = Math.min(...verdier);
+      let maxV = Math.max(...verdier);
+      if (minV === maxV) {
+        minV = Math.max(0, minV - 5);
+        maxV = maxV + 5;
+      }
+
+      const coords = punkter.map((pt, i) => {
+        const x = padX + (i / (punkter.length - 1)) * (w - padX * 2);
+        const y = h - padY - ((pt.verdi - minV) / (maxV - minV)) * (h - padY * 2);
+        return { x, y, verdi: pt.verdi, dato: pt.dato };
+      });
+
+      const polylinePoints = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const sirkler = coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="currentColor" />
+        <text x="${c.x.toFixed(1)}" y="${Math.max(10, c.y - 6).toFixed(1)}" text-anchor="middle" font-size="9" fill="currentColor">${c.verdi}</text>
+      `).join("");
+
+      const labelTekst = kurveMaal === "1rm" ? "Est. 1RM (kg)" : "Vekt (kg)";
+
+      return `
+        <div class="chart-box">
+          <div style="font-size:11px; font-weight:700; color:var(--accent); margin-bottom:2px;">Progresjonskurve – ${labelTekst}</div>
+          <svg width="100%" viewBox="0 0 ${w} ${h}" style="display:block; max-height:110px; color:var(--accent);">
+            <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="currentColor" stroke-opacity="0.25" stroke-width="1" />
+            <polyline fill="none" stroke="currentColor" stroke-width="2.2" points="${polylinePoints}" />
+            ${sirkler}
+          </svg>
+          <div class="chart-meta">
+            <span>${punkter[0].dato}</span>
+            <span>${punkter[punkter.length - 1].dato}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function tegnProgresjon() {
+      document.getElementById("progTittel").textContent = `Progresjon – ${aktivOekt}`;
+      const grid = document.getElementById("progGrid");
+      const ovelser = ovelserPerOekt[aktivOekt] || [];
+
+      grid.innerHTML = ovelser.map(ov => {
+        const posterKronologisk = progresjonLogg
+          .filter(item => item.oekt === aktivOekt && item.ovelse === ov)
+          .sort((a, b) => a.dato.localeCompare(b.dato));
+
+        const posterNyesteForst = [...posterKronologisk].reverse();
+
+        let statistikk = "Ingen økter logget ennå.";
+        if (posterNyesteForst.length > 0) {
+          const hoyesteVekt = Math.max(...posterNyesteForst.map(p => p.vekt));
+          const siste = posterNyesteForst[0];
+          const siste1RM = beregnEstimert1RM(siste.vekt, siste.reps);
+          const alle1RM = posterNyesteForst
+            .map(p => beregnEstimert1RM(p.vekt, p.reps))
+            .filter(v => v !== null);
+          const beste1RM = alle1RM.length > 0 ? Math.max(...alle1RM) : null;
+
+          const forrige = posterNyesteForst[1];
+          let diffTekst = "";
+          if (forrige) {
+            const diff = +(siste.vekt - forrige.vekt).toFixed(1);
+            if (diff > 0) diffTekst = ` (+${diff} kg siden sist)`;
+            else if (diff < 0) diffTekst = ` (${diff} kg siden sist)`;
+            else diffTekst = ` (samme vekt som sist)`;
+          }
+
+          const rmTekst = siste1RM !== null
+            ? `<br />Est. 1RM: <strong>${siste1RM} kg</strong>${beste1RM !== null ? ` (Beste est.: <strong>${beste1RM} kg</strong>)` : ""}`
+            : "";
+
+          statistikk = `Sist: <strong>${siste.vekt} kg</strong> (${siste.reps})${diffTekst} · Høyest vekt: <strong>${hoyesteVekt} kg</strong>${rmTekst}`;
+        }
+
+        const kurveHtml = posterKronologisk.length >= 2 ? lagKurveSvg(posterKronologisk) : "";
+
+        return `
+          <div class="prog-card">
+            <h4>${ov}</h4>
+            <div class="prog-stat">${statistikk}</div>
+            ${kurveHtml}
+            ${posterNyesteForst.slice(0, 5).map(p => {
+              const e1rm = beregnEstimert1RM(p.vekt, p.reps);
+              return `
+                <div class="log-entry">
+                  <div>
+                    <strong>${p.dato}</strong>: ${p.vekt} kg × ${p.reps}${e1rm !== null ? ` · <em>Est. 1RM: ${e1rm} kg</em>` : ""}
+                    ${p.notat ? `<br /><span style="color:var(--muted);">${p.notat}</span>` : ""}
+                  </div>
+                  <button type="button" class="btn-small" onclick="slettLogg('${p.id}')">X</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    velgTema(aktivtTema);
+    document.getElementById("progDato").value = new Date().toISOString().slice(0, 10);
+    tegnMaanedKnapper();
+    oppdaterDatoStandard();
+    tegnKalender();
+    tegnKampListe();
+    oppdaterApp();
+    fyllOvelseVelger();
+    tegnProgresjon();
+  </script>
+</body>
+</html>
